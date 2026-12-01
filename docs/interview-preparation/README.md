@@ -66,6 +66,14 @@ head:
 - [2026 最新 Java 面试 + 后端面试 PDF 资料](./pdf-interview-javaguide.md)：整理 JavaGuide 后端面试 PDF 资料，适合集中复习和离线查阅。
 - [常见面试题自测](./self-test-of-common-interview-questions.md)：按面试提问方式整理高频问题，适合面前自查掌握程度。
 
+### 项目实战：压测、指标与容灾
+
+- [后端压测实战手册](./load-testing-handbook.md)：从容量目标、流量模型、预热与阶梯增压，到 k6 示例、瓶颈定位和报告模板。
+- [关键指标与缩写速查](./reliability-metrics-glossary.md)：QPS/TPS、P99、SLI/SLO/SLA、RTO/RPO 的定义、计算和常见误区。
+- [常见容灾方案与切换回切手册](./disaster-recovery-playbook.md)：冷备、温备、双活怎么选，跨云支付的切换、对账补偿和回切怎么做。
+- [大厂压测与容灾案例](./reliability-case-studies.md)：Google SRE、阿里双 11 和单元化、Amazon 过载治理、Netflix Chaos Kong。
+- [压测与容灾演练题](./performance-reliability-lab.md)：容量和恢复时间算式、PromQL、Java 监控、支付验证清单与 8 道项目追问。
+
 ### 面经复盘与临场状态
 
 - [优质面经汇总](./interview-experience.md)：通过真实面经理解不同公司、不同轮次的提问方式和复盘方法。
@@ -73,6 +81,9 @@ head:
 
 ## 高频问题
 
+- 压测容量怎样从峰值业务量推导？QPS、TPS、并发和 P99 如何区分？
+- RTO/RPO 分别怎样验收？跨云支付切换后怎么追平、对账和安全回切？
+- 阿里双 11 的全链路压测、Google SRE 的错误预算与 DiRT 能学什么？
 - Java 后端面试应该按什么顺序准备？
 - 校招和社招的准备重点有什么区别？
 - 简历应该怎么写，才能让面试官更容易看到亮点？
