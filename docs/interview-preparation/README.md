@@ -74,6 +74,12 @@ head:
 - [大厂压测与容灾案例](./reliability-case-studies.md)：Google SRE、阿里双 11 和单元化、Amazon 过载治理、Netflix Chaos Kong。
 - [压测与容灾演练题](./performance-reliability-lab.md)：容量和恢复时间算式、PromQL、Java 监控、支付验证清单与 8 道项目追问。
 
+### 系统稳定性：防故障、控发布、做复盘
+
+- [系统稳定性实战手册](./system-stability.md)：业务分级、容量保护、限流隔离、超时重试、数据正确性与 JVM/MySQL/Redis/Kafka 稳定性检查。
+- [稳定性发布与故障应急 Runbook](./stability-operations-runbook.md)：灰度、回滚、告警、事故止损、恢复验收和复盘。
+- [系统稳定性案例与大厂面试追问](./stability-engineering-cases.md)：Google Cloud、阿里 Sentinel、AWS、Stripe 的公开实践和 10 道项目追问。
+
 ### 面经复盘与临场状态
 
 - [优质面经汇总](./interview-experience.md)：通过真实面经理解不同公司、不同轮次的提问方式和复盘方法。
