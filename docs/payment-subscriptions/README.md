@@ -1,6 +1,6 @@
 ---
 title: 海外游戏 SDK 支付订阅专题
-description: Apple 与 Google 订阅的账户归属、表结构、恢复购买、一致性及项目面试
+description: Apple 与 Google 订阅的账户归属、恢复购买、一致性，以及银行卡订阅风控与拒付处理
 status: reviewing
 baseline: StoreKit 2 and App Store Server API V2 and Google subscriptionsv2
 last_verified: 2026-10-14
@@ -27,6 +27,7 @@ date: 2026-10-14
 | 怎么知道用户有没有交易 | [恢复购买与交易查询](./restore-purchases.md) | 有本地绑定、无本地绑定、跨账户认领三个分支 |
 | 自动续费和取消怎么处理 | [生命周期与事务一致性](./lifecycle-consistency.md) | 商店扣款、平台记账、权益与履约的分工 |
 | 漏通知、乱序、双活怎么兜底 | [补偿与跨区可靠性](./reliability.md) | 幂等、UNKNOWN、查询水位和副作用恢复 |
+| 银行卡续费被质疑怎么处理 | [银行卡订阅风控与拒付处理](./risk-controls.md) | 3DS、预争议 PDR、Visa CE 3.0、资金对账与监控 |
 | 怎样讲项目和应对追问 | [40 道面试题与参考回答](./interview.md) | 结论、机制、项目条件和失败边界 |
 
 先读表结构与恢复购买，再进入一致性和故障场景。题库用于闭卷自测，不必把同一知识点重复通读。
@@ -57,6 +58,14 @@ date: 2026-10-14
 Apple／Google 自动续费由商店触发扣款。平台负责接收和查询事实、生成本期账单、发放权益及补偿，不通过自己的到期扫描任务再次向商店发起自动续费扣款。
 
 原有 [DDD 订阅案例](https://lovelsf-int.github.io/backend-ai-interview-handbook-zh-cn/finance-payment-ddd/subscription-case/01-bounded-contexts.html) 保留领域划分与聚合建模；[续费调度](https://lovelsf-int.github.io/backend-ai-interview-handbook-zh-cn/finance-payment-ddd/subscription-case/07-renewal-scheduling.html) 中的“调用协议扣款”适用于平台持有相应代扣能力的渠道。不要把这条调用链直接套到 StoreKit／Play Billing 自动续费。
+
+## 银行卡订阅风控速查
+
+- **扣款前**核对首购认证和续费授权。把价格、扣费周期、取消生效时间留在交易证据里。
+- **预争议处理（PDR）**先定位原单，确认已退金额和渠道状态，再决定补充订单详情或退款。
+- **Visa CE 3.0**适用于符合条件的 10.4 欺诈争议。用两笔历史交易和匹配字段举证，可在预争议阶段提交，也可通过收单方在预仲裁阶段提交。
+
+完整流程、证据样例和拒付率口径见 [银行卡订阅风控与拒付处理](./risk-controls.md)。
 
 ## 关联资料
 
