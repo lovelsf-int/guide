@@ -74,6 +74,11 @@ head:
 - [大厂压测与容灾案例](./reliability-case-studies.md)：Google SRE、阿里双 11 和单元化、Amazon 过载治理、Netflix Chaos Kong。
 - [压测与容灾演练题](./performance-reliability-lab.md)：容量和恢复时间算式、PromQL、Java 监控、支付验证清单与 8 道项目追问。
 
+### 支付中台架构实战
+
+- [千万级支付中台：Cell 单元化与动态分库分表](./payment-cell-sharding.md)：容量测算、租户路由、分片与动态扩容。
+- [支付中台数据库冷热归档操作手册](./payment-db-archive-runbook.md)：归档资格、迁移校验、切换、清理与恢复 SOP。
+
 ### 系统稳定性：防故障、控发布、做复盘
 
 - [系统稳定性实战手册](./system-stability.md)：业务分级、容量保护、限流隔离、超时重试、数据正确性与 JVM/MySQL/Redis/Kafka 稳定性检查。
