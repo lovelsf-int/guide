@@ -75,6 +75,8 @@ export default sidebar({
           text: "⭐后端项目面试怎么讲？",
           link: "backend-project-interview-guide",
         },
+        { text: "支付中台 Cell 与动态分库分表", link: "payment-cell-sharding" },
+        { text: "支付数据库归档操作手册", link: "payment-db-archive-runbook" },
         { text: "后端压测实战手册", link: "load-testing-handbook" },
         { text: "关键指标与缩写速查", link: "reliability-metrics-glossary" },
         { text: "常见容灾方案与切换回切", link: "disaster-recovery-playbook" },
